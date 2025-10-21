@@ -330,7 +330,7 @@ class WordFrequency(object):
             Args:
                 words (list): The list of words to remove '''
         for word in words:
-            self._dictionary.pop(word.lower())
+            self._dictionary.pop(word.lower(), None)
         self._update_dictionary()
 
     def remove(self, word):
