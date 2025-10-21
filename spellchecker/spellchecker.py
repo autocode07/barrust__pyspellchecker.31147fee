@@ -151,16 +151,14 @@ class SpellChecker(object):
                    not self._check_if_should_check(w))
 
     def unknown(self, words):
-        ''' The subset of `words` that do not appear in the dictionary
+        """ The subset of `words` that do not appear in the dictionary
 
             Args:
-                words (list): List of words to determine which are not in the \
-                corpus
+                words (list): List of words to determine which are not in the             corpus
             Returns:
-                set: The set of those words from the input that are not in \
-                the corpus '''
-        tmp = [w for w in words if self._check_if_should_check(w)]
-        return set(w for w in tmp if w not in self._word_frequency.dictionary)
+                set: The set of those words from the input that are not in             the corpus """
+        return set(w for w in words if w not in self._word_frequency.dictionary and
+                   self._check_if_should_check(w))
 
     def edit_distance_1(self, word):
         ''' Compute all strings that are one edit away from `word` using only
