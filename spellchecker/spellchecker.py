@@ -44,8 +44,9 @@ class SpellChecker(object):
         return key in self._word_frequency
 
     def __getitem__(self, key):
-        ''' setup easier frequency checks '''
-        return self._word_frequency[key]
+        """ setup easier frequency checks """
+        """TODO: Implement this function"""
+        pass
 
     @property
     def word_frequency(self):
