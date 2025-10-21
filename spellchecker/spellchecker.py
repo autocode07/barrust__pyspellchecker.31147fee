@@ -342,15 +342,13 @@ class WordFrequency(object):
         self._update_dictionary()
 
     def remove_by_threshold(self, threshold=5):
-        ''' Remove all words at, or below, the provided threshold
+        """ Remove all words at, or below, the provided threshold
 
             Args:
-                threshold (int): The threshold at which a word is to be \
-                removed '''
-        keys = [x.lower() for x in self._dictionary.keys()]
-        for key in keys:
-            if self._dictionary[key] <= threshold:
-                self._dictionary.pop(key)
+                threshold (int): The threshold at which a word is to be             removed """
+        words_to_remove = [word for word, count in self._dictionary.items() if count <= threshold]
+        for word in words_to_remove:
+            self._dictionary.pop(word)
         self._update_dictionary()
 
     def _update_dictionary(self):
