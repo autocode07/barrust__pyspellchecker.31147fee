@@ -195,15 +195,8 @@ class SpellChecker(object):
 
     @staticmethod
     def _check_if_should_check(word):
-        if len(word) == 1 and word in string.punctuation:
-            return False
-        try:  # check if it is a number (int, float, etc)
-            float(word)
-            return False
-        except ValueError:
-            pass
-
-        return True
+        """TODO: Implement this function"""
+        pass
 
 
 class WordFrequency(object):
